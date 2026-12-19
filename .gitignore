@@ -1,0 +1,8 @@
+.superpowers/
+.env*
+private/
+.DS_Store
+
+node_modules/
+.vercel/
+dist/
