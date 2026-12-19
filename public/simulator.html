@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RIPPLE — Global trade simulator</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.ts"></script>
+  </head>
+  <body>
+    <header>
+      <button id="brand" aria-label="RIPPLE home">
+        <svg
+          viewBox="0 0 44 36"
+          width="44"
+          height="36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        >
+          <ellipse cx="22" cy="24" rx="20" ry="8" />
+          <ellipse cx="22" cy="18" rx="15" ry="6" />
+          <ellipse cx="22" cy="12" rx="10" ry="4" />
+          <circle
+            cx="22"
+            cy="5"
+            r="2.4"
+            fill="currentColor"
+            stroke="none"
+          /></svg
+        >RIPPLE
+      </button>
+      <div class="top">
+        <button id="reset" class="sim">↺ &nbsp; New scenario</button
+        ><button id="about">How it works <span>↗</span></button>
+      </div>
+    </header>
+    <main>
+      <section id="world" aria-label="Globe">
+        <canvas
+          aria-label="Binary globe. Routes and places are also available as text."
+        ></canvas>
+        <div class="home axis left"><b>01</b> / 02<i></i> Global trade</div>
+        <div class="home axis right"><b>+ </b> 30°36′ N<i></i>32°21′ E</div>
+        <div id="coordinates" class="sim"></div>
+        <button
+          class="sim"
+          id="mapStage"
+          aria-label="Inspect next consequence"
+        ></button>
+        <div id="maptools" class="sim">
+          <span class="dashed">Suez</span><span class="solid">Cape</span
+          ><button id="fit">⛶ &nbsp; Fit routes</button>
+        </div>
+      </section>
+      <section id="panel">
+        <div class="home intro">
+          <h1>One event. <em>A world of consequences.</em></h1>
+        </div>
+        <section id="projection" hidden>
+          <div class="meta" id="projectionLabel"></div>
+          <h1 id="event"></h1>
+          <div id="places"></div>
+          <p id="impact" aria-live="polite"></p>
+          <p id="uncertainty"></p>
+          <div id="choices"></div>
+          <details id="basis">
+            <summary>Assumptions &amp; exposure links</summary>
+            <div></div>
+          </details>
+          <div id="geoActions">
+            <button id="commit">Apply to simulation</button>
+            <button id="revert">Undo</button>
+            <button id="discard">Dismiss</button>
+          </div>
+        </section>
+        <div class="sim details">
+          <div class="meta">
+            <i></i> Global trade &nbsp; / &nbsp; <span id="period"></span>
+          </div>
+          <h1>Suez Canal <em>closure</em></h1>
+          <div id="countries"></div>
+          <div id="kind" class="meta"></div>
+          <p id="story"></p>
+          <div class="meta" id="leaving">
+            Leaving today · Singapore → Rotterdam
+          </div>
+          <div id="results"></div>
+          <p id="counts"></p>
+          <div class="tools">
+            <button id="why">Sources ↗</button
+            ><button id="help">Mitigate</button
+            ><button id="history">History</button
+            ><button id="ai">Explore with AI ↗</button>
+          </div>
+          <p id="effect" role="status"></p>
+        </div>
+        <div id="composer">
+          <div id="turn" role="status"></div>
+          <section id="proposal" hidden aria-label="Proposed change">
+            <div class="meta" id="proposalTitle"></div>
+            <div id="terms" aria-live="polite"></div>
+            <div class="proposalActions">
+              <button id="apply">Apply to simulation</button
+              ><button id="dismiss">Dismiss</button>
+            </div>
+          </section>
+          <form>
+            <svg
+              width="25"
+              height="24"
+              viewBox="0 0 25 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+              fill="none"
+            >
+              <path d="M1 12h5l3-8 5 16 3-12 2 4h5" /></svg
+            ><input
+              aria-label="Scenario or follow-up"
+              maxlength="200"
+              required
+              autocomplete="off"
+              value="What if the Suez Canal closes for 180 days?"
+            /><button aria-label="Submit scenario">
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M12 20V4M5 11l7-7 7 7" />
+              </svg>
+            </button>
+          </form>
+          <div id="feedback" role="status"></div>
+        </div>
+        <div class="home hint">
+          <button id="suez">Suez Canal</button> ·
+          <button id="oil">Nigerian oil exports</button> · 1–365 days
+        </div>
+        <div class="sim follow">
+          <button id="cape">Block Cape</button
+          ><button id="reopen">Reopen today</button
+          ><button id="jump">Jump to day 30</button
+          ><button id="compare">Compare</button><button id="undo">Undo</button>
+        </div>
+      </section>
+    </main>
+    <footer class="home">
+      <div><i></i> Simulation ready</div>
+      <div>02 &nbsp; / &nbsp; Scenarios</div>
+    </footer>
+    <section class="sim timeline" aria-label="Timeline">
+      <div id="storyKey">Illustrative sequence · Timing is hypothetical</div>
+      <nav aria-label="Consequence chain" id="links"></nav>
+      <div class="controls">
+        <button id="back" aria-label="Previous day">−1</button
+        ><button id="play" aria-label="Play">▶</button
+        ><button id="next" aria-label="Next day">+1</button
+        ><button id="speed">1×</button>
+      </div>
+      <div id="day"></div>
+      <div id="track">
+        <div id="bands" aria-label="Corridor restrictions"></div>
+        <button id="fork" aria-label="Jump to intervention"></button
+        ><input
+          aria-label="Simulation day"
+          id="slider"
+          type="range"
+          min="1"
+          value="1"
+        />
+      </div>
+      <span id="end"></span>
+    </section>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+  </body>
+</html>

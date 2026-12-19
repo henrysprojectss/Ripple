@@ -1,0 +1,8 @@
+.env*
+private
+.superpowers
+docs
+test
+dist
+node_modules
+.DS_Store

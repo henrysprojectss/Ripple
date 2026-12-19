@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RIPPLE v1 — Geopolitical Scenario Explorer</title>
+    <link rel="stylesheet" href="/earth.css" />
+    <script type="module" src="/earth.ts"></script>
+  </head>
+  <body class="landing">
+    <header>
+      <button id="brand" aria-label="RIPPLE home">
+        <svg
+          viewBox="0 0 44 36"
+          width="44"
+          height="36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        >
+          <ellipse cx="22" cy="24" rx="20" ry="8" />
+          <ellipse cx="22" cy="18" rx="15" ry="6" />
+          <ellipse cx="22" cy="12" rx="10" ry="4" />
+          <circle
+            cx="22"
+            cy="5"
+            r="2.4"
+            fill="currentColor"
+            stroke="none"
+          /></svg
+        >RIPPLE<small class="version">v1</small>
+      </button>
+      <div id="status" role="status"></div>
+      <button id="library">Saved</button
+      ><button id="tools">Calculations</button>
+      <button id="menu" aria-label="Share and present">•••</button>
+      <button id="new">New chat</button>
+    </header>
+    <main>
+      <section id="world" aria-label="Editable Earth">
+        <div id="bearing" aria-hidden="true">
+          <span>Latitude <b>12° N</b></span
+          ><span>Longitude <b id="longitude">14° E</b></span>
+        </div>
+        <div id="mapHeader">
+          <span id="focus">Earth</span
+          ><span id="illustrative">Illustrative layers</span>
+        </div>
+        <canvas
+          aria-label="Binary globe. Inspect named locations and connections in Layers."
+        ></canvas>
+        <div id="toolbar">
+          <button id="layers">Layers · 0</button
+          ><button id="undo" disabled>↶ Undo</button
+          ><button id="home" aria-label="Recenter globe">◎ Earth</button
+          ><button id="fit" hidden>Fit links</button>
+        </div>
+      </section>
+      <section id="panel" aria-label="Conversation">
+        <div id="now" hidden>
+          <button id="eventlist"></button>
+          <div id="outcome"></div>
+        </div>
+        <div id="scroll">
+          <div id="welcome">
+            <h1>One event. <span>A world of consequences.</span></h1>
+          </div>
+          <div id="thread" role="log" aria-live="polite"></div>
+        </div>
+        <div id="proposal" hidden>
+          <p></p>
+          <button id="apply">Apply to simulation</button
+          ><button id="dismiss">Dismiss</button>
+        </div>
+        <div id="suggestions"></div>
+        <div id="notice" role="status"></div>
+        <form>
+          <textarea
+            aria-label="Message RIPPLE"
+            placeholder="Ask RIPPLE anything…"
+            rows="2"
+            maxlength="1600"
+            required
+          ></textarea
+          ><button id="send" aria-label="Send">↑</button>
+        </form>
+        <button id="examples" hidden>Browse offline examples ↗</button>
+      </section>
+    </main>
+    <section id="timeline" hidden aria-label="Scenario timeline">
+      <div id="controls">
+        <button id="replay" aria-label="Replay from day one">↺ Replay</button
+        ><button id="play" aria-label="Play">▶</button><span id="day"></span
+        ><span id="end"></span>
+      </div>
+      <div id="track">
+        <div id="ticks"></div>
+        <input
+          aria-label="Simulation day"
+          id="slider"
+          type="range"
+          min="1"
+          value="1"
+        />
+      </div>
+      <div id="branches">
+        <button id="fork">Branch here</button
+        ><button id="switch" hidden></button
+        ><button id="compare" hidden>Compare</button>
+      </div>
+    </section>
+    <dialog id="sheet">
+      <div class="heading">
+        <h2></h2>
+        <button aria-label="Close">×</button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+    <input type="file" id="upload" accept="application/json,.json" hidden />
+  </body>
+</html>
